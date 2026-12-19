@@ -1,0 +1,304 @@
+{
+  "format": "saha-commons-dexie-snapshot",
+  "formatVersion": 1,
+  "databaseName": "saha-commons-local",
+  "schemaVersion": 2,
+  "synthetic": true,
+  "note": "Fictional demo records only. This snapshot mirrors the Dexie v2 object-store records; it is not a live database file.",
+  "tables": {
+    "meta": [
+      {
+        "key": "legacy-localstorage-import-v1",
+        "value": "2026-12-19T00:00:00.000Z"
+      }
+    ],
+    "settings": [
+      {
+        "id": "current",
+        "complaints": [
+          "Dysmenorrhea"
+        ],
+        "lifecycle": "Perimenopause",
+        "demoProfile": {
+          "pseudonym": "Mira",
+          "email": "mira.demo@example.test"
+        },
+        "dyslexia": false,
+        "caregiverView": true,
+        "sharingPaused": false,
+        "contextProfile": {
+          "dayShapes": [
+            "Desk/remote"
+          ],
+          "loadTexture": [
+            "Spiky/stretched"
+          ],
+          "preferences": {
+            "flareLogging": "1-tap",
+            "missingData": "Dash",
+            "reviewLens": "Quiet",
+            "supportPosture": "Quiet backup"
+          }
+        },
+        "emergencyPhone": "",
+        "cycleTrackingEnabled": true
+      }
+    ],
+    "blocks": [
+      {
+        "id": "core-energy",
+        "position": 0,
+        "name": "Daily Energy & Capacity Battery",
+        "prompt": "What best describes your capacity right now?",
+        "input": "scale_1_5",
+        "answers": [],
+        "translatedCue": "Energy is lower than usual; a quieter pace may help.",
+        "respectPauseSharing": true,
+        "origin": "core",
+        "visibility": "care-cue",
+        "spaceVisible": true,
+        "collapsed": false,
+        "template": null,
+        "enrichment": {
+          "source": "onboarding_user_input",
+          "onboardingRationale": "Mira chose to track day-to-day capacity.",
+          "recommendedTags": [
+            "Energy"
+          ],
+          "clinicalNoteForDoctor": "",
+          "isBaselineVerified": false
+        },
+        "translationRule": {
+          "actionPrompt": "Offer a quieter space or ask what would feel useful.",
+          "educationalNote": ""
+        }
+      },
+      {
+        "id": "core-relief",
+        "position": 1,
+        "name": "Medication, Supplement & Relief Log",
+        "prompt": "Anything you want to note about medication, supplements, or relief?",
+        "input": "short_note",
+        "answers": [],
+        "translatedCue": "",
+        "respectPauseSharing": true,
+        "origin": "core",
+        "visibility": "private",
+        "spaceVisible": true,
+        "collapsed": false,
+        "template": null,
+        "enrichment": {
+          "source": "onboarding_user_input",
+          "onboardingRationale": "Core block.",
+          "recommendedTags": [],
+          "clinicalNoteForDoctor": "",
+          "isBaselineVerified": false
+        },
+        "translationRule": {
+          "actionPrompt": "",
+          "educationalNote": ""
+        }
+      },
+      {
+        "id": "core-support",
+        "position": 2,
+        "name": "Caregiver & Support State",
+        "prompt": "What kind of support feels present or useful?",
+        "input": "tags",
+        "answers": [
+          "On my own",
+          "Support nearby",
+          "Would like support",
+          "Skip"
+        ],
+        "translatedCue": "A little backup could be welcome today.",
+        "respectPauseSharing": true,
+        "origin": "core",
+        "visibility": "care-cue",
+        "spaceVisible": true,
+        "collapsed": false,
+        "template": null,
+        "enrichment": {
+          "source": "onboarding_user_input",
+          "onboardingRationale": "Mira selected quiet backup as a support preference.",
+          "recommendedTags": [
+            "Support"
+          ],
+          "clinicalNoteForDoctor": "",
+          "isBaselineVerified": false
+        },
+        "translationRule": {
+          "actionPrompt": "Check in gently and let Mira choose whether to talk.",
+          "educationalNote": ""
+        }
+      },
+      {
+        "id": "core-synthesis",
+        "position": 3,
+        "name": "Clinical Synthesis / Doctor Export Vault",
+        "prompt": "Anything you may want to bring to a future appointment?",
+        "input": "short_note",
+        "answers": [],
+        "translatedCue": "",
+        "respectPauseSharing": true,
+        "origin": "core",
+        "visibility": "private",
+        "spaceVisible": true,
+        "collapsed": false,
+        "template": null,
+        "enrichment": {
+          "source": "onboarding_user_input",
+          "onboardingRationale": "Core block.",
+          "recommendedTags": [],
+          "clinicalNoteForDoctor": "Fictional sample note: ask about recurring pain and energy changes at the next appointment.",
+          "isBaselineVerified": false
+        },
+        "translationRule": {
+          "actionPrompt": "",
+          "educationalNote": ""
+        }
+      }
+    ],
+    "archivedBlocks": [],
+    "entries": [
+      {
+        "id": "demo-checkin-2026-11-02",
+        "position": 0,
+        "date": "2026-11-02T09:10:00.000Z",
+        "kind": "Check-in",
+        "values": {
+          "core-energy": "2",
+          "core-support": "Would like support"
+        },
+        "note": "Woke with cramps and kept the morning schedule light.",
+        "cycle": {
+          "startDate": "2026-11-02",
+          "endDate": "",
+          "activeBleed": true,
+          "productType": "Pad",
+          "productCount": 3,
+          "bloodColour": "Red",
+          "urineColour": "",
+          "dischargeColour": "",
+          "dischargeConsistency": "",
+          "dischargeSmell": "",
+          "painLevel": 4
+        },
+        "cycleId": "demo-cycle-2026-11"
+      },
+      {
+        "id": "demo-checkin-2026-11-03",
+        "position": 1,
+        "date": "2026-11-03T17:35:00.000Z",
+        "kind": "Check-in",
+        "values": {
+          "core-energy": "3",
+          "core-support": "Support nearby"
+        },
+        "note": "Pain eased after a rest break; energy still felt uneven.",
+        "cycle": {
+          "startDate": "",
+          "endDate": "",
+          "activeBleed": true,
+          "productType": "Pad",
+          "productCount": 2,
+          "bloodColour": "Dark red",
+          "urineColour": "",
+          "dischargeColour": "",
+          "dischargeConsistency": "",
+          "dischargeSmell": "",
+          "painLevel": 2
+        },
+        "cycleId": "demo-cycle-2026-11"
+      },
+      {
+        "id": "demo-checkin-2026-11-05",
+        "position": 2,
+        "date": "2026-11-05T08:20:00.000Z",
+        "kind": "Check-in",
+        "values": {
+          "core-energy": "3"
+        },
+        "note": "Bleeding had stopped; logged a short note before work.",
+        "cycle": {
+          "startDate": "",
+          "endDate": "2026-11-05",
+          "activeBleed": false,
+          "productType": "",
+          "productCount": 0,
+          "bloodColour": "Brown",
+          "urineColour": "",
+          "dischargeColour": "",
+          "dischargeConsistency": "",
+          "dischargeSmell": "",
+          "painLevel": 1
+        },
+        "cycleId": "demo-cycle-2026-11"
+      }
+    ],
+    "cycles": [
+      {
+        "id": "demo-cycle-2026-11",
+        "startDate": "2026-11-02",
+        "endDate": "2026-11-05",
+        "activeBleed": false,
+        "firstObservedAt": "2026-11-02T09:10:00.000Z",
+        "lastObservedAt": "2026-11-05T08:20:00.000Z",
+        "entryIds": [
+          "demo-checkin-2026-11-02",
+          "demo-checkin-2026-11-03",
+          "demo-checkin-2026-11-05"
+        ]
+      }
+    ],
+    "remedies": [
+      {
+        "id": "demo-relief-heat-2026-11-02",
+        "position": 0,
+        "date": "2026-11-02T10:00:00.000Z",
+        "name": "Heat pack",
+        "note": "Used during a rest break.",
+        "catalogId": "heat-pack",
+        "form": "non_stock",
+        "cadence": "As needed",
+        "timesPerDay": null,
+        "stock": {
+          "form": "non_stock",
+          "readiness": "Ready"
+        }
+      },
+      {
+        "id": "demo-relief-tablet-2026-11-02",
+        "position": 1,
+        "date": "2026-11-02T10:15:00.000Z",
+        "name": "Ibuprofen",
+        "note": "Fictional example; follow personal clinician and package guidance.",
+        "catalogId": "ibuprofen",
+        "form": "tablet_capsule",
+        "cadence": "As needed",
+        "timesPerDay": null,
+        "stock": {
+          "form": "tablet_capsule",
+          "packages": 1,
+          "unitsRemaining": 8
+        }
+      }
+    ],
+    "ideas": [
+      {
+        "id": "demo-idea-quiet-break",
+        "position": 0,
+        "title": "A quiet break option during a difficult day",
+        "votes": 3,
+        "createdAt": "2026-11-03T14:00:00.000Z"
+      }
+    ],
+    "feedback": [
+      {
+        "id": "current",
+        "enabled": false,
+        "text": ""
+      }
+    ]
+  }
+}

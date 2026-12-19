@@ -1,0 +1,473 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "saha_commons_local_medications_v1",
+  "privacy_boundary": {
+    "storage": "local_only_bundled_json",
+    "external_network_queries": false,
+    "diagnostic_or_prescriptive_use": false,
+    "disclaimer": "User-authored logging reference only. Not medical advice, dosing guidance, or interaction checking."
+  },
+  "items": [
+    {
+      "id": "ibuprofen",
+      "name": "Ibuprofen",
+      "category": "NSAID / pain relief",
+      "context_tags": [
+        "pelvic-pain",
+        "headache",
+        "joint-aches",
+        "flare"
+      ],
+      "source_note": "Generic non-opioid analgesic (WHO EML reference)"
+    },
+    {
+      "id": "naproxen",
+      "name": "Naproxen",
+      "category": "NSAID / pain relief",
+      "context_tags": [
+        "pelvic-pain",
+        "dysmenorrhea",
+        "flare"
+      ],
+      "source_note": "Generic non-opioid analgesic"
+    },
+    {
+      "id": "paracetamol-acetaminophen",
+      "name": "Acetaminophen / Paracetamol",
+      "category": "Analgesic / antipyretic",
+      "context_tags": [
+        "pain",
+        "fever",
+        "headache"
+      ],
+      "source_note": "Generic analgesic (WHO EML reference)"
+    },
+    {
+      "id": "mefenamic-acid",
+      "name": "Mefenamic acid",
+      "category": "NSAID / menstrual pain",
+      "context_tags": [
+        "dysmenorrhea",
+        "pelvic-pain"
+      ],
+      "source_note": "Generic menstrual pain option"
+    },
+    {
+      "id": "celecoxib",
+      "name": "Celecoxib",
+      "category": "COX-2 inhibitor",
+      "context_tags": [
+        "joint-aches",
+        "chronic-pain"
+      ],
+      "source_note": "Generic NSAID option"
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin (acetylsalicylic acid)",
+      "category": "NSAID / antiplatelet",
+      "context_tags": [
+        "headache",
+        "routine"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "diclofenac",
+      "name": "Diclofenac",
+      "category": "NSAID / pain relief",
+      "context_tags": [
+        "pain",
+        "inflammation"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "hyoscine-butylbromide",
+      "name": "Hyoscine butylbromide",
+      "category": "Antispasmodic",
+      "context_tags": [
+        "cramping",
+        "abdominal-spasm"
+      ],
+      "source_note": "Generic antispasmodic"
+    },
+    {
+      "id": "drotaverine",
+      "name": "Drotaverine",
+      "category": "Antispasmodic",
+      "context_tags": [
+        "pelvic-pain",
+        "cramping"
+      ],
+      "source_note": "Generic antispasmodic"
+    },
+    {
+      "id": "simethicone",
+      "name": "Simethicone",
+      "category": "GI relief",
+      "context_tags": [
+        "bloating",
+        "gas"
+      ],
+      "source_note": "Generic GI comfort"
+    },
+    {
+      "id": "ondansetron",
+      "name": "Ondansetron",
+      "category": "Antiemetic",
+      "context_tags": [
+        "nausea",
+        "flare"
+      ],
+      "source_note": "Generic antiemetic (WHO EML reference)"
+    },
+    {
+      "id": "metoclopramide",
+      "name": "Metoclopramide",
+      "category": "Antiemetic",
+      "context_tags": [
+        "nausea"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "omeprazole",
+      "name": "Omeprazole",
+      "category": "Proton pump inhibitor",
+      "context_tags": [
+        "reflux",
+        "stomach-protection"
+      ],
+      "source_note": "Generic GI reference"
+    },
+    {
+      "id": "loperamide",
+      "name": "Loperamide",
+      "category": "Antidiarrheal",
+      "context_tags": [
+        "gi-flare"
+      ],
+      "source_note": "Generic GI reference"
+    },
+    {
+      "id": "polyethylene-glycol",
+      "name": "Polyethylene glycol / osmotic laxative",
+      "category": "GI motility",
+      "context_tags": [
+        "constipation",
+        "routine"
+      ],
+      "source_note": "Generic GI reference"
+    },
+    {
+      "id": "tranexamic-acid",
+      "name": "Tranexamic acid",
+      "category": "Antifibrinolytic (heavy bleeding)",
+      "context_tags": [
+        "heavy-bleeding",
+        "menstrual"
+      ],
+      "source_note": "Generic menstrual bleeding therapy"
+    },
+    {
+      "id": "combined-oral-contraceptive",
+      "name": "Combined oral contraceptive",
+      "category": "Hormonal therapy",
+      "context_tags": [
+        "cycle-regulation",
+        "routine"
+      ],
+      "source_note": "Generic class label"
+    },
+    {
+      "id": "progestin-only-pill",
+      "name": "Progestin-only pill (POP)",
+      "category": "Hormonal therapy",
+      "context_tags": [
+        "cycle-regulation",
+        "routine"
+      ],
+      "source_note": "Generic class label"
+    },
+    {
+      "id": "estradiol-systemic",
+      "name": "Estradiol (patch / gel / oral)",
+      "category": "Menopause hormone therapy",
+      "context_tags": [
+        "vasomotor",
+        "perimenopause",
+        "menopause"
+      ],
+      "source_note": "Generic MHT reference"
+    },
+    {
+      "id": "micronized-progesterone",
+      "name": "Micronized progesterone",
+      "category": "Menopause hormone therapy",
+      "context_tags": [
+        "sleep",
+        "mht",
+        "routine"
+      ],
+      "source_note": "Generic MHT reference"
+    },
+    {
+      "id": "vaginal-estrogen",
+      "name": "Local vaginal estrogen",
+      "category": "Genitourinary menopause care",
+      "context_tags": [
+        "GSM",
+        "comfort",
+        "menopause"
+      ],
+      "source_note": "Generic local therapy"
+    },
+    {
+      "id": "paroxetine-low-dose",
+      "name": "Paroxetine (low-dose non-hormonal option)",
+      "category": "SSRI / vasomotor support",
+      "context_tags": [
+        "hot-flashes",
+        "mood"
+      ],
+      "source_note": "Generic class reference"
+    },
+    {
+      "id": "escitalopram",
+      "name": "Escitalopram",
+      "category": "SSRI",
+      "context_tags": [
+        "mood",
+        "anxiety",
+        "routine"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "sertraline",
+      "name": "Sertraline",
+      "category": "SSRI",
+      "context_tags": [
+        "mood",
+        "pmdd-support",
+        "routine"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "venlafaxine",
+      "name": "Venlafaxine",
+      "category": "SNRI",
+      "context_tags": [
+        "vasomotor",
+        "mood"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "gabapentin",
+      "name": "Gabapentin",
+      "category": "Neuropathic / vasomotor support",
+      "context_tags": [
+        "night-sweats",
+        "nerve-pain"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "melatonin",
+      "name": "Melatonin",
+      "category": "Sleep support",
+      "context_tags": [
+        "sleep",
+        "circadian"
+      ],
+      "source_note": "Supplement / sleep aid"
+    },
+    {
+      "id": "iron-bisglycinate",
+      "name": "Iron bisglycinate",
+      "category": "Iron supplement",
+      "context_tags": [
+        "fatigue",
+        "heavy-bleeding",
+        "supplements"
+      ],
+      "source_note": "Supplement reference"
+    },
+    {
+      "id": "ferrous-sulfate",
+      "name": "Ferrous sulfate",
+      "category": "Iron supplement",
+      "context_tags": [
+        "anemia-support",
+        "supplements"
+      ],
+      "source_note": "Generic reference (WHO EML)"
+    },
+    {
+      "id": "ferrous-fumarate",
+      "name": "Ferrous fumarate",
+      "category": "Iron supplement",
+      "context_tags": [
+        "supplements"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "magnesium-glycinate",
+      "name": "Magnesium glycinate",
+      "category": "Mineral supplement",
+      "context_tags": [
+        "sleep",
+        "muscle-relaxation",
+        "supplements"
+      ],
+      "source_note": "Supplement reference"
+    },
+    {
+      "id": "magnesium-citrate",
+      "name": "Magnesium citrate",
+      "category": "Mineral supplement",
+      "context_tags": [
+        "gi-motility",
+        "supplements"
+      ],
+      "source_note": "Supplement reference"
+    },
+    {
+      "id": "vitamin-d3",
+      "name": "Vitamin D3 (cholecalciferol)",
+      "category": "Vitamin supplement",
+      "context_tags": [
+        "bone-health",
+        "immune",
+        "routine"
+      ],
+      "source_note": "Supplement reference"
+    },
+    {
+      "id": "vitamin-b12",
+      "name": "Vitamin B12 (cobalamin)",
+      "category": "Vitamin supplement",
+      "context_tags": [
+        "energy",
+        "neuro-support"
+      ],
+      "source_note": "Supplement reference"
+    },
+    {
+      "id": "folate-folic-acid",
+      "name": "Folate / folic acid",
+      "category": "Vitamin supplement",
+      "context_tags": [
+        "reproductive-health",
+        "routine"
+      ],
+      "source_note": "Generic reference"
+    },
+    {
+      "id": "calcium-carbonate-citrate",
+      "name": "Calcium (carbonate / citrate)",
+      "category": "Bone health supplement",
+      "context_tags": [
+        "menopause",
+        "bone-support"
+      ],
+      "source_note": "Supplement reference"
+    },
+    {
+      "id": "omega-3-fatty-acids",
+      "name": "Omega-3 fatty acids (EPA/DHA)",
+      "category": "Lipid / inflammation support",
+      "context_tags": [
+        "inflammation",
+        "supplements"
+      ],
+      "source_note": "Supplement reference"
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "category": "Mineral supplement",
+      "context_tags": [
+        "immune",
+        "supplements"
+      ],
+      "source_note": "Supplement reference"
+    },
+    {
+      "id": "heat-pack-warm-bath",
+      "name": "Heat pack / warm bath",
+      "category": "Thermal comfort",
+      "context_tags": [
+        "pelvic-pain",
+        "cramping",
+        "flare"
+      ],
+      "source_note": "Non-drug comfort remedy"
+    },
+    {
+      "id": "cold-compress",
+      "name": "Cold compress / ice pack",
+      "category": "Thermal comfort",
+      "context_tags": [
+        "migraine",
+        "swelling"
+      ],
+      "source_note": "Non-drug comfort remedy"
+    },
+    {
+      "id": "tens-unit",
+      "name": "TENS / nerve stimulation",
+      "category": "Device / physical comfort",
+      "context_tags": [
+        "pelvic-pain",
+        "flare"
+      ],
+      "source_note": "Non-drug comfort remedy"
+    },
+    {
+      "id": "electrolytes-water",
+      "name": "Electrolytes / hydration",
+      "category": "Hydration",
+      "context_tags": [
+        "fatigue",
+        "headache",
+        "recovery"
+      ],
+      "source_note": "Supportive care"
+    },
+    {
+      "id": "ginger-chamomile-tea",
+      "name": "Ginger / chamomile / peppermint tea",
+      "category": "Herbal comfort",
+      "context_tags": [
+        "nausea",
+        "sleep",
+        "soothing"
+      ],
+      "source_note": "Herbal comfort"
+    },
+    {
+      "id": "pelvic-floor-rest-stretch",
+      "name": "Gentle stretching / rest",
+      "category": "Movement & pacing",
+      "context_tags": [
+        "fatigue",
+        "flare"
+      ],
+      "source_note": "Pacing support"
+    },
+    {
+      "id": "custom-entry",
+      "name": "Custom / unlisted item",
+      "category": "User-authored",
+      "context_tags": [
+        "custom"
+      ],
+      "source_note": "Allows free-text entry without forcing taxonomy"
+    }
+  ]
+}
