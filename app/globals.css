@@ -313,6 +313,17 @@ textarea::placeholder, input::placeholder { color: #929188; }
 .curation-group { margin-top: 24px; }
 .curation-group > h2, .custom-block-form > h2, .remedy-history > h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 10px; color: #3e5045; font: 500 18px/1.4 Georgia, serif; }
 .curation-group > h2 span, .remedy-history > h2 span { color: #777970; font: 10px var(--font-geist-sans), sans-serif; }
+.curation-collapse-summary { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #dedbd2; padding: 8px 12px; background: #fbfaf5; cursor: pointer; list-style: none; }
+.curation-collapse-summary::-webkit-details-marker { display: none; }
+.curation-collapse-summary::marker { content: ''; }
+.curation-collapse-summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.curation-collapse-title { display: flex; min-width: 0; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.curation-collapse-title [role="heading"] { color: #3e5045; font: 500 18px/1.4 Georgia, serif; }
+.curation-collapse-count { color: #777970; font: 10px var(--font-geist-sans), sans-serif; }
+.curation-collapse-icon { flex: 0 0 auto; color: #66776a; transition: transform 160ms ease-out; }
+.curation-collapsible[open] > .curation-collapse-summary .curation-collapse-icon { transform: rotate(180deg); }
+.curation-collapse-content { border: 1px solid #dedbd2; border-top: 0; padding: 10px 12px 12px; background: #fffefa; }
+.curation-collapse-content > .empty-copy:first-child { margin: 0 0 8px; }
 .curation-row { display: flex; width: 100%; min-height: 64px; align-items: center; justify-content: space-between; gap: 12px; border: 0; border-top: 1px solid #e1dfd5; padding: 10px 0; background: transparent; text-align: left; }
 .curation-row:last-child { border-bottom: 1px solid #e1dfd5; }
 .curation-row strong, .curation-row small { display: block; }
@@ -468,6 +479,8 @@ textarea::placeholder, input::placeholder { color: #929188; }
 @media (max-width: 600px) {
   .curation-heading-row { align-items: flex-start; flex-wrap: wrap; }
   .curation-heading-row > .empty-copy { flex-basis: 100%; max-width: none; text-align: left; }
+  .curation-collapse-summary { padding-inline: 10px; }
+  .curation-collapse-content { padding-inline: 10px; }
   .queue-item { align-items: flex-start; flex-direction: column; }
   .queue-item .text-button { justify-content: flex-start; }
   .queue-heading { align-items: flex-start; flex-direction: column; }

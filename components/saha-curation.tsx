@@ -238,19 +238,29 @@ export function CurationStage({ store, update, notice }: CurationProps) {
       })}</div> : <p className="empty-copy">Choose any context chip to see relevant local starter blocks. Your four core blocks remain available either way.</p>}
     </section>
 
-    <section className="curation-group" aria-labelledby="catalog-heading">
-      <div className="curation-heading-row"><h2 id="catalog-heading">Starter block catalog <span>{starterCatalog().length} editable templates</span></h2></div>
-      <p className="empty-copy">Browse the whole collection, not just context-based recommendations. Add only what feels useful; every block starts private and can be changed or archived later.</p>
-      <div className="suggestion-list">{starterCatalog().map((block) => {
-        const active = store.blocks.some((item) => item.id === block.id)
-        const archived = store.archivedBlocks.some((item) => item.id === block.id)
-        return <button key={block.id} type="button" className="curation-row suggestion-row" aria-pressed={active} onClick={() => toggleSuggestion(block)}><span className="suggestion-check">{active && <Check size={15}/>}</span><span className="suggestion-copy"><strong>{block.name}</strong><small>{block.prompt}</small><small className="suggestion-reason">{block.input.replaceAll('_', ' ')} · optional · private by default</small></span><span className="suggestion-action">{active ? 'Archive' : archived ? 'Restore' : 'Add'}</span></button>
-      })}</div>
-    </section>
+    <details className="curation-group curation-collapsible" aria-labelledby="catalog-heading">
+      <summary className="curation-collapse-summary">
+        <span className="curation-collapse-title"><span id="catalog-heading" role="heading" aria-level={2}>Starter block catalog</span><span className="curation-collapse-count">{starterCatalog().length} editable templates</span></span>
+        <ChevronDown className="curation-collapse-icon" size={18} aria-hidden="true"/>
+      </summary>
+      <div className="curation-collapse-content">
+        <p className="empty-copy">Browse the whole collection, not just context-based recommendations. Add only what feels useful; every block starts private and can be changed or archived later.</p>
+        <div className="suggestion-list">{starterCatalog().map((block) => {
+          const active = store.blocks.some((item) => item.id === block.id)
+          const archived = store.archivedBlocks.some((item) => item.id === block.id)
+          return <button key={block.id} type="button" className="curation-row suggestion-row" aria-pressed={active} onClick={() => toggleSuggestion(block)}><span className="suggestion-check">{active && <Check size={15}/>}</span><span className="suggestion-copy"><strong>{block.name}</strong><small>{block.prompt}</small><small className="suggestion-reason">{block.input.replaceAll('_', ' ')} · optional · private by default</small></span><span className="suggestion-action">{active ? 'Archive' : archived ? 'Restore' : 'Add'}</span></button>
+        })}</div>
+      </div>
+    </details>
 
-    <section className="curation-group" aria-labelledby="my-blocks-heading">
-      <div className="curation-heading-row"><h2 id="my-blocks-heading">My Blocks <span>{store.blocks.length} active</span></h2><p className="empty-copy">Use the arrow buttons to set the order shown in Space.</p></div>
-      <div className="my-block-list">{store.blocks.map((block, index) => <article className="curation-row managed-block" key={block.id}>
+    <details className="curation-group curation-collapsible" aria-labelledby="my-blocks-heading">
+      <summary className="curation-collapse-summary">
+        <span className="curation-collapse-title"><span id="my-blocks-heading" role="heading" aria-level={2}>My Blocks</span><span className="curation-collapse-count">{store.blocks.length} active</span></span>
+        <ChevronDown className="curation-collapse-icon" size={18} aria-hidden="true"/>
+      </summary>
+      <div className="curation-collapse-content">
+        <p className="empty-copy">Use the arrow buttons to set the order shown in Space.</p>
+        <div className="my-block-list">{store.blocks.map((block, index) => <article className="curation-row managed-block" key={block.id}>
         <div className="managed-block-copy"><strong>{block.name}</strong><small>{block.origin === 'core' ? 'Universal core' : block.origin === 'suggested' ? 'Optional starter' : 'Your editable block'} · {block.input.replaceAll('_', ' ')} · {block.visibility === 'care-cue' ? 'Translated cue' : block.visibility === 'shared' ? 'Shared intent · paused' : 'Private'}</small>{contextStamps(store.contextProfile, block).length > 0 && <div className="context-stamps">{contextStamps(store.contextProfile, block).map((stamp) => <span className="context-chip" key={stamp}>{stamp}</span>)}</div>}</div>
         <div className="reorder-actions"><button className="quiet-icon" type="button" aria-label={`Move ${block.name} up`} disabled={index === 0} onClick={() => reorder(block.id, -1)}><ArrowUp size={16}/></button><button className="quiet-icon" type="button" aria-label={`Move ${block.name} down`} disabled={index === store.blocks.length - 1} onClick={() => reorder(block.id, 1)}><ArrowDown size={16}/></button></div>
         <div className="managed-actions"><button className="text-button" type="button" onClick={() => editingId === block.id ? cancelEdit() : beginEdit(block)}>{editingId === block.id ? 'Close editor' : 'Edit'}</button><button className="text-button" type="button" onClick={() => update((current) => ({ ...current, blocks: current.blocks.map((item) => item.id === block.id ? { ...item, spaceVisible: !item.spaceVisible } : item) }))}>{block.spaceVisible ? 'Hide in Space' : 'Show in Space'}</button>{block.origin !== 'core' && <button className="quiet-icon archive-action" type="button" aria-label={`Archive ${block.name}`} onClick={() => archiveBlock(block)}><X size={16}/></button>}</div>
@@ -270,8 +280,9 @@ export function CurationStage({ store, update, notice }: CurationProps) {
           <label>Visibility preference<select value={draft.visibility} onChange={(event) => changeDraft('visibility', event.target.value as Visibility)}>{visibilityOptions.map((option) => <option key={option.value} value={option.value}>{option.label} — {option.detail}</option>)}</select></label>
           <div className="editor-actions"><button className="button-primary" type="submit" disabled={!draft.name.trim()}>Save block</button>{(block.template || block.origin === 'core') && <button className="text-button" type="button" onClick={() => revertToTemplate(block)}><RotateCcw size={14}/> Revert to template</button>}<button className="text-button" type="button" onClick={cancelEdit}>Cancel</button></div>
         </form>}
-      </article>)}</div>
-    </section>
+        </article>)}</div>
+      </div>
+    </details>
 
     <form className="custom-block-form" onSubmit={saveBlock}>
       <h2><Plus size={17}/>{editingId ? 'Edit selected block' : 'Create a custom block'}</h2>
