@@ -1,4 +1,4 @@
-import type { BlockEnrichmentMetadata, HealthBlock, TranslationRule } from '../types/healthBlocks'
+import type { BlockEnrichmentMetadata, HealthBlock, TranslationRule } from './health-blocks'
 
 export type HydrationContext = {
   complaints?: string[]
@@ -30,22 +30,22 @@ export const APP_ENRICHMENT_LIBRARY = {
   severe_pain: {
     recommendedTags: ['Quiet room', 'Warmth', 'Support nearby'],
     actionPrompt: 'Make one next space safer: quiet, warmth, or nearby support.',
-    educationalNote: 'Simple comfort cues can reduce the burden of deciding what to do during a flare.',
+    educationalNote: 'Draft comfort cue only. Not clinician-reviewed; use only if it feels useful.',
   },
   heavy_bleeding: {
     recommendedTags: ['Supplies ready', 'Rest access', 'Change plan'],
     actionPrompt: 'Check supplies and make rest or a change of plans easier.',
-    educationalNote: 'Practical preparation can lower disruption and help preserve access to care.',
+    educationalNote: 'Draft practical cue only. Not clinician-reviewed; no diagnosis or medical claim is inferred.',
   },
   vasomotor_sleep: {
     recommendedTags: ['Cooler space', 'Water nearby', 'Earlier pause'],
     actionPrompt: 'Adjust the immediate environment and keep a rest option available.',
-    educationalNote: 'Environmental adjustments are about comfort, not a diagnosis or cure.',
+    educationalNote: 'Draft comfort cue only. Not clinician-reviewed; no diagnosis or medical claim is inferred.',
   },
   cyclical_mood: {
     recommendedTags: ['Quiet mode', 'One connection', 'Reduced load'],
     actionPrompt: 'Lower the next demand and keep one trusted form of support available.',
-    educationalNote: 'Reducing load can make a difficult rhythm easier to move through.',
+    educationalNote: 'Draft support cue only. Not clinician-reviewed; no diagnosis or medical claim is inferred.',
   },
 } as const
 

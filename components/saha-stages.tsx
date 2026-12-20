@@ -143,8 +143,12 @@ const emptyCycleCheckin: CycleCheckin = {
   startDate: '',
   endDate: '',
   activeBleed: null,
+  phase: '',
   productType: '',
   productCount: null,
+  clotSize: '',
+  saturation: '',
+  fatigueDizziness: '',
   bloodColour: '',
   urineColour: '',
   dischargeColour: '',
@@ -204,8 +208,12 @@ function CycleTrackingFields({ value, onChange }: { value: CycleCheckin; onChang
         <label>Start date<input type="date" value={value.startDate} onChange={(event) => onChange('startDate', event.target.value)}/></label>
         <label>End date<input type="date" value={value.endDate} disabled={value.activeBleed === true} onChange={(event) => onChange('endDate', event.target.value)}/></label>
       </div>
+      <fieldset className="cycle-field"><legend>Where in the cycle?</legend><div className="choice-list">{['Menstrual', 'Follicular', 'Ovulatory', 'Luteal', 'Unsure'].map((option) => <button key={option} type="button" aria-pressed={value.phase === option} className={`choice ${value.phase === option ? 'selected' : ''}`} onClick={() => onChange('phase', value.phase === option ? '' : option as CycleCheckin['phase'])}>{option}</button>)}</div></fieldset>
       <label className="cycle-active-toggle"><input type="checkbox" checked={value.activeBleed === true} onChange={(event) => { onChange('activeBleed', event.target.checked ? true : null); if (event.target.checked) onChange('endDate', '') }}/><span>Still in progress <small>Leave the end date open</small></span></label>
       <div className="cycle-product-row"><label>Product type<select value={value.productType} onChange={(event) => onChange('productType', event.target.value)}><option value="">–</option>{['Pad', 'Tampon', 'Cup', 'Disc', 'Liner', 'Period underwear', 'Other'].map((option) => <option key={option}>{option}</option>)}</select></label><div className="cycle-count"><span>Changes</span><div><button type="button" aria-label="Decrease product changes" disabled={value.productCount === null || value.productCount <= 0} onClick={() => onChange('productCount', value.productCount === null ? null : Math.max(0, value.productCount - 1))}>−</button><output>{value.productCount ?? '–'}</output><button type="button" aria-label="Increase product changes" onClick={() => onChange('productCount', (value.productCount ?? 0) + 1)}>+</button></div></div></div>
+      <fieldset className="cycle-field"><legend>Clot size</legend><div className="choice-list">{['None observed', 'Small', 'Large', 'Unsure'].map((option) => <button key={option} type="button" aria-pressed={value.clotSize === option} className={`choice ${value.clotSize === option ? 'selected' : ''}`} onClick={() => onChange('clotSize', value.clotSize === option ? '' : option as CycleCheckin['clotSize'])}>{option}</button>)}</div></fieldset>
+      <fieldset className="cycle-field"><legend>Heaviest saturation today</legend><div className="choice-list">{['Light', 'Moderate', 'Heavy', 'Very heavy', 'Unsure'].map((option) => <button key={option} type="button" aria-pressed={value.saturation === option} className={`choice ${value.saturation === option ? 'selected' : ''}`} onClick={() => onChange('saturation', value.saturation === option ? '' : option as CycleCheckin['saturation'])}>{option}</button>)}</div></fieldset>
+      <fieldset className="cycle-field"><legend>Fatigue or dizziness</legend><div className="choice-list">{['None', 'Mild', 'Moderate', 'Severe', 'Unsure'].map((option) => <button key={option} type="button" aria-pressed={value.fatigueDizziness === option} className={`choice ${value.fatigueDizziness === option ? 'selected' : ''}`} onClick={() => onChange('fatigueDizziness', value.fatigueDizziness === option ? '' : option as CycleCheckin['fatigueDizziness'])}>{option}</button>)}</div></fieldset>
     </section>
     <section className="cycle-static-group" aria-labelledby="cycle-colour-swatches-heading">
       <h3 id="cycle-colour-swatches-heading">Colour swatches</h3>
@@ -221,6 +229,7 @@ function CycleTrackingFields({ value, onChange }: { value: CycleCheckin; onChang
       <fieldset className="cycle-field"><legend>Smell</legend><div className="choice-list">{['–', 'Yes', 'No'].map((option) => <button key={option} type="button" aria-pressed={(value.dischargeSmell || '–') === option} className={`choice ${((value.dischargeSmell || '–') === option) ? 'selected' : ''}`} onClick={() => onChange('dischargeSmell', option === '–' || value.dischargeSmell === option ? '' : option)}>{option}</button>)}</div></fieldset>
       <fieldset className="cycle-field"><legend>Pain level</legend><div className="cycle-likert" role="group" aria-label="Pain level from 1 to 5"><button type="button" className={!value.painLevel ? 'selected' : ''} aria-pressed={!value.painLevel} onClick={() => onChange('painLevel', null)}>–</button>{[1, 2, 3, 4, 5].map((level) => <button key={level} type="button" className={value.painLevel === level ? 'selected' : ''} aria-pressed={value.painLevel === level} onClick={() => onChange('painLevel', value.painLevel === level ? null : level)}>{level}</button>)}</div></fieldset>
     </section>
+    <aside className="urgent-care-note" role="note"><strong>Seek urgent care</strong><p>Use local emergency services if bleeding feels dangerously heavy, you faint or cannot stay awake, feel severe dizziness or chest pain, have trouble breathing, or have an urgent concern. This is a static safety note, not an assessment or diagnosis.</p></aside>
     <p className="local-disclosure"><Shield size={14}/> Local Demo (Browser) · optional observations, not a prediction or diagnosis.</p>
   </section>
 }
@@ -484,8 +493,12 @@ function cycleSummary(cycle: CycleCheckin) {
   const fields = [
     cycle.startDate && `Start date: ${cycle.startDate}`,
     cycle.activeBleed ? 'Bleeding: in progress' : cycle.endDate && `End date: ${cycle.endDate}`,
+    cycle.phase && `Cycle phase: ${cycle.phase}`,
     cycle.productType && `Product: ${cycle.productType}`,
     cycle.productCount !== null && `Product changes: ${cycle.productCount}`,
+    cycle.clotSize && `Clot size: ${cycle.clotSize}`,
+    cycle.saturation && `Saturation: ${cycle.saturation}`,
+    cycle.fatigueDizziness && `Fatigue/dizziness: ${cycle.fatigueDizziness}`,
     cycle.bloodColour && `Blood colour: ${cycle.bloodColour}`,
     cycle.urineColour && `Urine colour: ${cycle.urineColour}`,
     cycle.dischargeColour && `Discharge colour: ${cycle.dischargeColour}`,
@@ -672,6 +685,7 @@ export function SettingsStage({ store, update, reset }: { store: Store; update: 
   }
   return <section className="page-content"><div className="eyebrow">YOUR SPACE, YOUR CHOICES</div><h1 className="page-title">Privacy & settings</h1><p className="page-intro">A local-only prototype using this browser’s IndexedDB. This is not an account or a secure vault.</p><div className="privacy-card"><div className="privacy-icon"><Shield size={20}/></div><div><h2>Local Demo (Browser)</h2><p>Data is stored in this browser with no backend, email delivery, health sync, telemetry, encryption claim, or account protection. Anyone using this browser profile may be able to see its saved notes.</p><p>The old localStorage copy is left unchanged during migration. “Delete local prototype data” clears the IndexedDB data and removes that legacy copy when browser permissions allow.</p></div></div>
     <label className="toggle-row"><span><strong>Dyslexic reading</strong><small>Wider letter spacing, generous line height, quieter rules</small></span><input type="checkbox" checked={store.dyslexia} onChange={(event) => update((current) => ({ ...current, dyslexia: event.target.checked }))} aria-label="Dyslexic reading"/></label>
+    <label className="toggle-row"><span><strong>Dark theme</strong><small>Lower brightness for night-time or flare-state logging</small></span><input type="checkbox" checked={store.theme === 'dark'} onChange={(event) => update((current) => ({ ...current, theme: event.target.checked ? 'dark' : 'light' }))} aria-label="Dark theme"/></label>
     <CycleTrackingSwitch enabled={store.cycleTrackingEnabled} onChange={(enabled) => update((current) => ({ ...current, cycleTrackingEnabled: enabled }))}/>
     <section className="settings-section emergency-settings"><h2>Emergency number <span className="field-optional">Optional</span></h2><label className="emergency-number-field" htmlFor="settings-emergency-phone">Saved only in this browser<input id="settings-emergency-phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={32} value={store.emergencyPhone} onChange={(event) => update((current) => ({ ...current, emergencyPhone: event.target.value.slice(0, 32) }))} placeholder="Phone number (optional)"/></label><p className="local-disclosure"><Shield size={14}/> Local Demo (Browser) · the SOS button opens your device dialer; no call is placed automatically.</p></section>
     <section className="settings-section report-downloads" aria-labelledby="export-data-heading"><h2 id="export-data-heading">Export Data</h2><p className="report-download-note">Download the fictional demo report PDF and a JSON snapshot structured for the app’s Dexie schema (version 2). These files are separate from your local records.</p><button className="button-outline" type="button" onClick={exportDemoData}><ArrowDownToLine size={16}/> Export demo data</button></section>

@@ -16,7 +16,7 @@ export type Block = BlockTemplate & {
   collapsed: boolean
   template: BlockTemplate | null
   enrichment?: {
-    source: 'onboarding_user_input' | 'app_clinical_intelligence' | 'hybrid'
+    source: 'onboarding_user_input' | 'app_care_suggestions' | 'hybrid'
     onboardingRationale: string
     recommendedTags: string[]
     clinicalNoteForDoctor: string
@@ -28,8 +28,12 @@ export type CycleCheckin = {
   startDate: string
   endDate: string
   activeBleed: boolean | null
+  phase: '' | 'Menstrual' | 'Follicular' | 'Ovulatory' | 'Luteal' | 'Unsure'
   productType: string
   productCount: number | null
+  clotSize: '' | 'None observed' | 'Small' | 'Large' | 'Unsure'
+  saturation: '' | 'Light' | 'Moderate' | 'Heavy' | 'Very heavy' | 'Unsure'
+  fatigueDizziness: '' | 'None' | 'Mild' | 'Moderate' | 'Severe' | 'Unsure'
   bloodColour: string
   urineColour: string
   dischargeColour: string
@@ -96,6 +100,7 @@ export type Store = {
   contextProfile: ContextProfile
   emergencyPhone: string
   cycleTrackingEnabled: boolean
+  theme: 'light' | 'dark'
 }
 
 const defaultTemplate = (name: string, prompt: string, input: InputPrimitive, answers: string[] = []): BlockTemplate => ({
@@ -138,6 +143,7 @@ export const initialStore: Store = {
   },
   emergencyPhone: '',
   cycleTrackingEnabled: false,
+  theme: 'light',
 }
 
 const legacyCoreIds = new Set(['energy', 'body', 'bleeding', 'mood'])
@@ -240,8 +246,12 @@ function normalizeCycleCheckin(value: unknown): CycleCheckin | undefined {
     startDate: typeof raw.startDate === 'string' ? raw.startDate : '',
     endDate: typeof raw.endDate === 'string' ? raw.endDate : '',
     activeBleed: typeof raw.activeBleed === 'boolean' ? raw.activeBleed : null,
+    phase: raw.phase === 'Menstrual' || raw.phase === 'Follicular' || raw.phase === 'Ovulatory' || raw.phase === 'Luteal' || raw.phase === 'Unsure' ? raw.phase : '',
     productType: typeof raw.productType === 'string' ? raw.productType : '',
     productCount: Number.isInteger(raw.productCount) && typeof raw.productCount === 'number' && raw.productCount >= 0 ? raw.productCount : null,
+    clotSize: raw.clotSize === 'None observed' || raw.clotSize === 'Small' || raw.clotSize === 'Large' || raw.clotSize === 'Unsure' ? raw.clotSize : '',
+    saturation: raw.saturation === 'Light' || raw.saturation === 'Moderate' || raw.saturation === 'Heavy' || raw.saturation === 'Very heavy' || raw.saturation === 'Unsure' ? raw.saturation : '',
+    fatigueDizziness: raw.fatigueDizziness === 'None' || raw.fatigueDizziness === 'Mild' || raw.fatigueDizziness === 'Moderate' || raw.fatigueDizziness === 'Severe' || raw.fatigueDizziness === 'Unsure' ? raw.fatigueDizziness : '',
     bloodColour: typeof raw.bloodColour === 'string' ? raw.bloodColour : '',
     urineColour: typeof raw.urineColour === 'string' ? raw.urineColour : '',
     dischargeColour: typeof raw.dischargeColour === 'string' ? raw.dischargeColour : '',
@@ -412,6 +422,7 @@ export function normalizeStore(value: unknown): Store {
     contextProfile,
     emergencyPhone: typeof saved.emergencyPhone === 'string' ? saved.emergencyPhone.slice(0, 32) : '',
     cycleTrackingEnabled: Boolean(saved.cycleTrackingEnabled),
+    theme: saved.theme === 'dark' ? 'dark' : 'light',
   }
 }
 

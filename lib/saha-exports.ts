@@ -243,8 +243,12 @@ function cycleFields(entry: Entry): string[] {
     cycle.startDate && `Start date: ${cycle.startDate}`,
     cycle.endDate && `End date: ${cycle.endDate}`,
     cycle.activeBleed !== null && `Bleeding active: ${cycle.activeBleed ? 'yes' : 'no'}`,
+    cycle.phase && `Cycle phase: ${cycle.phase}`,
     cycle.productType && `Product: ${cycle.productType}`,
     cycle.productCount !== null && `Product changes: ${cycle.productCount}`,
+    cycle.clotSize && `Clot size: ${cycle.clotSize}`,
+    cycle.saturation && `Saturation: ${cycle.saturation}`,
+    cycle.fatigueDizziness && `Fatigue/dizziness: ${cycle.fatigueDizziness}`,
     cycle.bloodColour && `Blood colour: ${cycle.bloodColour}`,
     cycle.urineColour && `Urine colour: ${cycle.urineColour}`,
     cycle.dischargeColour && `Discharge colour: ${cycle.dischargeColour}`,
@@ -266,6 +270,28 @@ export async function downloadClinicianPdf(store: Store, dataset: ExportDataset,
   const { doc } = report
   report.writeParagraph('Private, user-requested export of user-authored observations. This is not a diagnosis or clinical interpretation.', 8.5, false, [51, 45, 53])
   report.writeParagraph(`Pseudonym: ${store.demoProfile?.pseudonym || 'Not set'} | Generated: ${dataset.generatedAt}`, 8)
+
+  const bleedEntries = dataset.entries.filter((entry) => entry.cycle?.activeBleed === true
+    || entry.cycle?.saturation === 'Heavy'
+    || entry.cycle?.saturation === 'Very heavy'
+    || entry.cycle?.clotSize === 'Large')
+  const painEntries = dataset.entries.filter((entry) => entry.cycle?.painLevel !== null && entry.cycle?.painLevel !== undefined)
+  const painAgainstBleed = painEntries.filter((entry) => bleedEntries.some((bleed) => bleed.id === entry.id)).length
+  const medicationEntries = dataset.remedies.filter((remedy) => remedy.name.trim())
+
+  report.heading('One-page summary')
+  report.writeParagraph(`Heavy-bleed observations: ${bleedEntries.length} check-in${bleedEntries.length === 1 ? '' : 's'}`, 9, true)
+  report.writeParagraph(`Pain recorded: ${painEntries.length} check-in${painEntries.length === 1 ? '' : 's'}; ${painAgainstBleed} on a heavy-bleed observation`, 9)
+  report.writeParagraph(`Medication or relief use recorded: ${medicationEntries.length} entry${medicationEntries.length === 1 ? '' : 'ies'}`.replace('entryies', 'entries'), 9)
+  report.writeParagraph(`Cycle episodes: ${dataset.cycles.length} | Check-ins: ${dataset.entries.length} | Relief entries: ${dataset.remedies.length}`, 8.5)
+
+  report.heading('Simple timeline')
+  const timeline = [
+    ...dataset.entries.map((entry) => ({ date: entry.date, label: `Check-in | ${entry.cycle?.phase ? `Phase: ${entry.cycle.phase} | ` : ''}${entry.cycle?.painLevel !== null && entry.cycle?.painLevel !== undefined ? `Pain ${entry.cycle.painLevel}/5` : 'No cycle pain recorded'}` })),
+    ...dataset.remedies.map((remedy) => ({ date: remedy.date, label: `Relief | ${remedy.name}${remedy.cadence ? ` | ${remedy.cadence}` : ''}` })),
+  ].sort((a, b) => dateValue(a.date) - dateValue(b.date))
+  if (!timeline.length) report.writeParagraph('No timeline entries in this selection.', 8)
+  for (const item of timeline) report.writeParagraph(`${item.date.slice(0, 10)} | ${item.label}`, 8)
 
   report.heading(`Cycle episodes (${dataset.cycles.length})`)
   if (!dataset.cycles.length) report.writeParagraph('No logged cycle episodes in this selection.', 8)

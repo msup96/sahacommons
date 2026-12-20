@@ -135,7 +135,7 @@ export function SahaCommons() {
     { title: 'Handoffs & Boundaries', items: [{ id: 'summary', label: 'Summary' }, { id: 'feedback', label: 'Lab feedback' }, { id: 'settings', label: 'Settings' }] },
   ]
 
-  return <main className={`desk ${store.dyslexia ? 'reading-mode' : ''}`}>
+  return <main className={`desk ${store.dyslexia ? 'reading-mode' : ''} ${store.theme === 'dark' ? 'dark' : ''}`}>
     <div className="paper-shell">
       <header className={`topbar ${stage === 'space' ? 'space-topbar' : ''}`}>
         <button className="brand" type="button" onClick={() => changeStage('space')} aria-label="Saha Commons Lab · Space"><span className="brand-mark"><Sprout size={19} strokeWidth={1.6}/></span><span>{stage === 'space' ? 'Space' : <>Saha Commons <small>LAB NOTES · NO. 01</small></>}</span></button>

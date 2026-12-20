@@ -117,7 +117,7 @@ export function CurationStage({ store, update, notice }: CurationProps) {
     const template = blockTemplateFromDraft(draft)
     if (!template.name) return
     if (editingId) {
-      update((current) => ({ ...current, blocks: current.blocks.map((block) => block.id === editingId ? { ...block, ...template, visibility: draft.visibility, enrichment: { ...block.enrichment!, onboardingRationale: draft.onboardingRationale, recommendedTags: block.enrichment?.recommendedTags ?? [], clinicalNoteForDoctor: draft.clinicalNoteForDoctor, isBaselineVerified: true }, translationRule: { actionPrompt: draft.actionPrompt, educationalNote: draft.educationalNote } } : block) }))
+      update((current) => ({ ...current, blocks: current.blocks.map((block) => block.id === editingId ? { ...block, ...template, visibility: draft.visibility, enrichment: { ...block.enrichment!, onboardingRationale: draft.onboardingRationale, recommendedTags: block.enrichment?.recommendedTags ?? [], clinicalNoteForDoctor: draft.clinicalNoteForDoctor, isBaselineVerified: false }, translationRule: { actionPrompt: draft.actionPrompt, educationalNote: draft.educationalNote } } : block) }))
       notice('Block updated. Earlier check-ins remain attached to it.')
     } else {
       const block: Block = { ...template, id: `custom-${crypto.randomUUID()}`, origin: 'custom', visibility: draft.visibility, spaceVisible: true, collapsed: false, template: null }

@@ -8,7 +8,6 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 export const metadata: Metadata = {
   title: 'Saha Commons Lab — Care, without the countdown',
   description: 'A calm, local-first care notebook for self-defined care blocks, notes, and consent-based summaries.',
-  generator: 'v0.app',
   icons: {
     icon: [
       {
@@ -29,8 +28,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#f0ede6',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f0ede6' },
+    { media: '(prefers-color-scheme: dark)', color: '#1d2420' },
+  ],
   width: 'device-width',
   initialScale: 1,
 }

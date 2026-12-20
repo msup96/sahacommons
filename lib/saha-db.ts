@@ -21,6 +21,7 @@ type SettingsRecord = Pick<Store,
   | 'contextProfile'
   | 'emergencyPhone'
   | 'cycleTrackingEnabled'
+  | 'theme'
 > & { id: 'current' }
 type FeedbackRecord = { id: 'current'; enabled: boolean; text: string }
 type MetaRecord = { key: string; value: string }
@@ -88,6 +89,7 @@ function settingsFromStore(store: Store): SettingsRecord {
     contextProfile: store.contextProfile,
     emergencyPhone: store.emergencyPhone,
     cycleTrackingEnabled: store.cycleTrackingEnabled,
+    theme: store.theme,
   }
 }
 

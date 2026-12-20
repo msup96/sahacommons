@@ -1,4 +1,4 @@
-export type BlockSource = 'onboarding_user_input' | 'app_clinical_intelligence' | 'hybrid'
+export type BlockSource = 'onboarding_user_input' | 'app_care_suggestions' | 'hybrid'
 
 export type BlockEnrichmentMetadata = {
   source: BlockSource
