@@ -200,10 +200,11 @@ function CollapsiblePanel({ id, label, summary, open, onToggle, children }: { id
 
 function CycleTrackingFields({ value, onChange }: { value: CycleCheckin; onChange: <K extends keyof CycleCheckin>(key: K, next: CycleCheckin[K]) => void }) {
   const consistencyOptions = ['–', 'Watery', 'Creamy', 'Sticky', 'Stretchy']
+  const [datesOpen, setDatesOpen] = useState(true)
   return <section id="cycle-checkin-section" className="cycle-module" aria-labelledby="cycle-checkin-heading">
     <div className="cycle-module-heading"><div><span className="eyebrow">OPTIONAL · LOCAL ONLY</span><h2 id="cycle-checkin-heading">Cycle check-in</h2></div></div>
-    <section className="cycle-static-group" aria-labelledby="cycle-dates-product-heading">
-      <h3 id="cycle-dates-product-heading">Dates & product</h3>
+    <details className="cycle-static-group cycle-primary-details" aria-labelledby="cycle-dates-product-heading" open={datesOpen} onToggle={(event) => setDatesOpen(event.currentTarget.open)}>
+      <summary><h3 id="cycle-dates-product-heading">Dates & product</h3></summary>
       <div className="cycle-dates">
         <label>Start date<input type="date" value={value.startDate} onChange={(event) => onChange('startDate', event.target.value)}/></label>
         <label>End date<input type="date" value={value.endDate} disabled={value.activeBleed === true} onChange={(event) => onChange('endDate', event.target.value)}/></label>
@@ -211,26 +212,27 @@ function CycleTrackingFields({ value, onChange }: { value: CycleCheckin; onChang
       <fieldset className="cycle-field"><legend>Where in the cycle?</legend><div className="choice-list">{['Menstrual', 'Follicular', 'Ovulatory', 'Luteal', 'Unsure'].map((option) => <button key={option} type="button" aria-pressed={value.phase === option} className={`choice ${value.phase === option ? 'selected' : ''}`} onClick={() => onChange('phase', value.phase === option ? '' : option as CycleCheckin['phase'])}>{option}</button>)}</div></fieldset>
       <label className="cycle-active-toggle"><input type="checkbox" checked={value.activeBleed === true} onChange={(event) => { onChange('activeBleed', event.target.checked ? true : null); if (event.target.checked) onChange('endDate', '') }}/><span>Still in progress <small>Leave the end date open</small></span></label>
       <div className="cycle-product-row"><label>Product type<select value={value.productType} onChange={(event) => onChange('productType', event.target.value)}><option value="">–</option>{['Pad', 'Tampon', 'Cup', 'Disc', 'Liner', 'Period underwear', 'Other'].map((option) => <option key={option}>{option}</option>)}</select></label><div className="cycle-count"><span>Changes</span><div><button type="button" aria-label="Decrease product changes" disabled={value.productCount === null || value.productCount <= 0} onClick={() => onChange('productCount', value.productCount === null ? null : Math.max(0, value.productCount - 1))}>−</button><output>{value.productCount ?? '–'}</output><button type="button" aria-label="Increase product changes" onClick={() => onChange('productCount', (value.productCount ?? 0) + 1)}>+</button></div></div></div>
+    </details>
+    <details className="cycle-static-group" aria-labelledby="cycle-bleeding-details-heading">
+      <summary><h3 id="cycle-bleeding-details-heading">Bleeding & symptoms</h3></summary>
       <fieldset className="cycle-field"><legend>Clot size</legend><div className="choice-list">{['None observed', 'Small', 'Large', 'Unsure'].map((option) => <button key={option} type="button" aria-pressed={value.clotSize === option} className={`choice ${value.clotSize === option ? 'selected' : ''}`} onClick={() => onChange('clotSize', value.clotSize === option ? '' : option as CycleCheckin['clotSize'])}>{option}</button>)}</div></fieldset>
       <fieldset className="cycle-field"><legend>Heaviest saturation today</legend><div className="choice-list">{['Light', 'Moderate', 'Heavy', 'Very heavy', 'Unsure'].map((option) => <button key={option} type="button" aria-pressed={value.saturation === option} className={`choice ${value.saturation === option ? 'selected' : ''}`} onClick={() => onChange('saturation', value.saturation === option ? '' : option as CycleCheckin['saturation'])}>{option}</button>)}</div></fieldset>
       <fieldset className="cycle-field"><legend>Fatigue or dizziness</legend><div className="choice-list">{['None', 'Mild', 'Moderate', 'Severe', 'Unsure'].map((option) => <button key={option} type="button" aria-pressed={value.fatigueDizziness === option} className={`choice ${value.fatigueDizziness === option ? 'selected' : ''}`} onClick={() => onChange('fatigueDizziness', value.fatigueDizziness === option ? '' : option as CycleCheckin['fatigueDizziness'])}>{option}</button>)}</div></fieldset>
-    </section>
-    <section className="cycle-static-group" aria-labelledby="cycle-colour-swatches-heading">
-      <h3 id="cycle-colour-swatches-heading">Colour swatches</h3>
+      <fieldset className="cycle-field"><legend>Pain level</legend><div className="cycle-likert" role="group" aria-label="Pain level from 1 to 5"><button type="button" className={!value.painLevel ? 'selected' : ''} aria-pressed={!value.painLevel} onClick={() => onChange('painLevel', null)}>–</button>{[1, 2, 3, 4, 5].map((level) => <button key={level} type="button" className={value.painLevel === level ? 'selected' : ''} aria-pressed={value.painLevel === level} onClick={() => onChange('painLevel', value.painLevel === level ? null : level)}>{level}</button>)}</div></fieldset>
+    </details>
+    <details className="cycle-static-group" aria-labelledby="cycle-colour-swatches-heading">
+      <summary><h3 id="cycle-colour-swatches-heading">Colour & discharge</h3></summary>
       <div className="cycle-colour-strip">
         <CycleColourField label="Blood colour" value={value.bloodColour} options={cycleSwatches.blood} onChange={(next) => onChange('bloodColour', next)}/>
         <CycleColourField label="Urine colour" value={value.urineColour} options={cycleSwatches.urine} onChange={(next) => onChange('urineColour', next)}/>
         <CycleColourField label="Discharge colour" value={value.dischargeColour} options={cycleSwatches.discharge} onChange={(next) => onChange('dischargeColour', next)}/>
       </div>
-    </section>
-    <section className="cycle-static-group" aria-labelledby="cycle-discharge-details-heading">
-      <h3 id="cycle-discharge-details-heading">Discharge consistency, smell & pain</h3>
+
+      <h4 id="cycle-discharge-details-heading">Discharge details</h4>
       <fieldset className="cycle-field"><legend>Discharge consistency</legend><div className="choice-list">{consistencyOptions.map((option) => <button key={option} type="button" aria-pressed={(value.dischargeConsistency || '–') === option} className={`choice ${((value.dischargeConsistency || '–') === option) ? 'selected' : ''}`} onClick={() => onChange('dischargeConsistency', option === '–' || value.dischargeConsistency === option ? '' : option)}>{option}</button>)}</div></fieldset>
       <fieldset className="cycle-field"><legend>Smell</legend><div className="choice-list">{['–', 'Yes', 'No'].map((option) => <button key={option} type="button" aria-pressed={(value.dischargeSmell || '–') === option} className={`choice ${((value.dischargeSmell || '–') === option) ? 'selected' : ''}`} onClick={() => onChange('dischargeSmell', option === '–' || value.dischargeSmell === option ? '' : option)}>{option}</button>)}</div></fieldset>
-      <fieldset className="cycle-field"><legend>Pain level</legend><div className="cycle-likert" role="group" aria-label="Pain level from 1 to 5"><button type="button" className={!value.painLevel ? 'selected' : ''} aria-pressed={!value.painLevel} onClick={() => onChange('painLevel', null)}>–</button>{[1, 2, 3, 4, 5].map((level) => <button key={level} type="button" className={value.painLevel === level ? 'selected' : ''} aria-pressed={value.painLevel === level} onClick={() => onChange('painLevel', value.painLevel === level ? null : level)}>{level}</button>)}</div></fieldset>
-    </section>
-    <aside className="urgent-care-note" role="note"><strong>Seek urgent care</strong><p>Use local emergency services if bleeding feels dangerously heavy, you faint or cannot stay awake, feel severe dizziness or chest pain, have trouble breathing, or have an urgent concern. This is a static safety note, not an assessment or diagnosis.</p></aside>
-    <p className="local-disclosure"><Shield size={14}/> Local Demo (Browser) · optional observations, not a prediction or diagnosis.</p>
+    </details>
+    <aside className="urgent-care-note" role="note"><strong>Seek urgent care</strong><p>Get urgent help for bleeding that feels dangerous, fainting or severe dizziness, chest pain, trouble breathing, or another urgent concern. This note does not assess or diagnose.</p></aside>
   </section>
 }
 
@@ -299,7 +301,8 @@ export function CheckinStage({ store, update, go, notice }: SharedProps) {
   const openBlock = (id: string) => setOpenBlocks((current) => new Set(current).add(id))
   const jumpTo = (id: string, prepare?: () => void) => {
     prepare?.()
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior, block: 'start' }))
   }
   const blockSummary = (id: string) => {
     const value = draft[id]?.trim()
@@ -318,11 +321,11 @@ export function CheckinStage({ store, update, go, notice }: SharedProps) {
   }
   return <section className="page-content checkin-page">
     <button className="back-link" type="button" onClick={() => go('space')}><ArrowLeft size={16}/> Back to Space</button>
-    <div className="eyebrow">A NOTE TO YOURSELF</div><h1 className="page-title">What feels present?</h1><p className="page-intro">Answer what you want. Skipping is always okay. Your answers stay on this device.</p>
+    <div className="eyebrow">A NOTE TO YOURSELF</div><h1 className="page-title">What feels present?</h1><p className="page-intro">Answer any item, or skip them all. Your notes stay on this device.</p>
     <nav className="checkin-jump-rail" aria-label="Check-in sections">
       <button type="button" onClick={() => jumpTo('cycle-tracking-section')}>Cycle Tracking</button>
       {store.blocks.map((block) => <button key={block.id} type="button" onClick={() => jumpTo(`checkin-block-${block.id}`, () => openBlock(block.id))}>{block.name}</button>)}
-      <button type="button" onClick={() => jumpTo('checkin-free-note-section')}>Anything else you want to remember?</button>
+      <button type="button" onClick={() => jumpTo('checkin-free-note-section')}>Free note</button>
     </nav>
     <div id="cycle-tracking-section"><CycleTrackingSwitch enabled={store.cycleTrackingEnabled} onChange={(enabled) => update((current) => ({ ...current, cycleTrackingEnabled: enabled }))}/></div>
     {store.cycleTrackingEnabled && <CycleTrackingFields value={cycleDraft} onChange={setCycleValue}/>}
@@ -332,7 +335,6 @@ export function CheckinStage({ store, update, go, notice }: SharedProps) {
       </CollapsiblePanel>
     })}</div>
     <div id="checkin-free-note-section"><label className="note-label" htmlFor="free-note">Anything else you want to remember? <span>Optional</span></label><textarea id="free-note" value={note} onChange={(event) => setNote(event.target.value)} maxLength={500} placeholder="A word, a detail, or nothing at all…"/></div>
-    <p className="quiet-boundary"><Shield size={15}/> Local Demo (Browser) · Stored only on this device</p>
     <div className="checkin-footer"><button className="text-button" type="button" onClick={() => go('space')}>Leave without saving</button><button className="button-primary" type="button" onClick={save}>Save this note <ArrowRight size={16}/></button></div>
   </section>
 }
@@ -382,6 +384,11 @@ function remedyStockSummary(item: Remedy) {
   return stock.readiness
 }
 
+function localRemedyId() {
+  return globalThis.crypto?.randomUUID?.()
+    ?? `remedy-${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
+
 export function RemediesStage({ store, update, notice }: Pick<SharedProps, 'store' | 'update' | 'notice'>) {
   const [query, setQuery] = useState('')
   const [name, setName] = useState('')
@@ -429,8 +436,11 @@ export function RemediesStage({ store, update, notice }: Pick<SharedProps, 'stor
 
   const add = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!name.trim() || !form || !stock || stock.form !== form) return
-    const item: Remedy = { id: crypto.randomUUID(), date: new Date().toISOString(), name: name.trim(), note: note.trim(), catalogId, form, cadence, timesPerDay, stock }
+    if (!name.trim() || !form || !stock || stock.form !== form) {
+      notice('Choose a remedy name and form before saving.')
+      return
+    }
+    const item: Remedy = { id: localRemedyId(), date: new Date().toISOString(), name: name.trim(), note: note.trim(), catalogId, form, cadence, timesPerDay, stock }
     update((current) => ({ ...current, remedies: [...current.remedies, item] }))
     setQuery(''); setName(''); setCatalogId(null); setNote(''); setForm(''); setCadence(''); setTimesPerDay(null); setStock(null)
     notice('Relief entry saved only in this browser.')
@@ -451,14 +461,15 @@ export function RemediesStage({ store, update, notice }: Pick<SharedProps, 'stor
   const remove = (id: string) => update((current) => ({ ...current, remedies: current.remedies.filter((item) => item.id !== id) }))
 
   return <section className="stage-panel">
-    <div className="stage-kicker">STAGE 5 · YOUR WORDS, NO RATINGS</div><h1 className="page-title">Remedies & relief tracker</h1><p className="page-intro">Keep a private record of what you tried or took. The prototype does not score effectiveness or recommend a treatment.</p>
+    <div className="stage-kicker">STAGE 5 · YOUR WORDS</div><h1 className="page-title">Remedies & relief tracker</h1><p className="page-intro">Note what you tried or took. No effectiveness scores or treatment recommendations.</p>
     <form className="custom-block-form remedy-form" onSubmit={add}>
       <h2>Quick log</h2>
-      <label htmlFor="remedy-search">Search local catalog<input id="remedy-search" value={query} onChange={(event) => setQuery(event.target.value)} maxLength={80} placeholder="Type at least 2 characters"/></label>
-      {queryText.length >= 2 && <div className="catalog-results" role="group" aria-label="Local catalog matches">
+      <label htmlFor="remedy-search">Search local catalog<input id="remedy-search" value={query} onChange={(event) => setQuery(event.target.value)} maxLength={80} placeholder="Search or enter a custom name"/></label>
+      {queryText.length > 0 && <div className="catalog-results" role="group" aria-label="Local catalog matches">
         {matches.map((item) => <button key={item.id} type="button" onClick={() => selectItem(item)}><span>{item.name}</span><Plus size={15}/></button>)}
         {!exactMatch && <button className="custom-name-option" type="button" onClick={useCustomName}>Use custom name: {query.trim()}</button>}
       </div>}
+      <p className="remedy-save-hint" aria-live="polite">{!name.trim() ? 'Choose a catalog result or use the custom-name option.' : !form ? 'Choose a form to enable saving.' : 'Ready to save this entry.'}</p>
       {name && <div className="selected-remedy"><strong>{name}</strong><button type="button" aria-label="Clear selected remedy" onClick={clearSelection}><X size={15}/></button></div>}
       {name && <>
         <label htmlFor="remedy-form-select">Form<select id="remedy-form-select" value={form} onChange={(event) => chooseForm(event.target.value as RemedyForm | '')}><option value="">–</option><option value="tablet_capsule">tablet_capsule</option><option value="syrup_liquid">syrup_liquid</option><option value="patch_topical">patch_topical</option><option value="non_stock">non_stock (heat/rest/practice)</option></select></label>
@@ -545,7 +556,7 @@ export function SummaryStage({ store, update, notice }: Pick<SharedProps, 'store
       if (store.caregiverView && store.sharingPaused) { setMessage('Sharing is paused. Review the sharing boundary before preparing a caregiver copy.'); return }
       downloadText(exportText)
     }}><ArrowDownToLine size={16}/> Export text</button></div>
-    <p className="page-intro">A client-side, print-ready 90-day timeline. Review it before you share; sharing always stays your choice.</p>
+    <p className="page-intro">Review this 90-day timeline before sharing. Sharing is always your choice.</p>
     <div className="summary-tools"><label className="toggle-row"><span><strong>Caregiver abstraction</strong><small>Hide raw details in this preview and export</small></span><input type="checkbox" checked={store.caregiverView} onChange={(event) => update((current) => ({ ...current, caregiverView: event.target.checked }))} aria-label="Caregiver abstraction"/></label><div className="summary-actions"><button className="button-outline" onClick={() => window.print()}><Printer size={16}/> Print / save as PDF</button><button className="button-primary" onClick={shareOrCopy}><Share2 size={16}/> Share or copy</button></div><div className="summary-sample-reports" aria-label="Sample report downloads"><a className="report-download-link" href="/demo-exports/demo-caregiver-summary.pdf" download="saha-commons-demo-caregiver-summary.pdf"><span><strong>Caregiver summary</strong><small>Sample PDF · fictional, abstracted support notes</small></span><ArrowDownToLine size={17} aria-hidden="true"/></a><a className="report-download-link" href="/demo-exports/demo-clinician-report.pdf" download="saha-commons-demo-clinician-report.pdf"><span><strong>Clinician report</strong><small>Sample PDF · fictional observations for discussion</small></span><ArrowDownToLine size={17} aria-hidden="true"/></a></div></div>
     <h2 className="timeline-heading">Last 90 days <span>{events.length} {events.length === 1 ? 'entry' : 'entries'}</span></h2>
     {message && <p className="inline-notice" role="status">{message}</p>}
@@ -683,8 +694,8 @@ export function SettingsStage({ store, update, reset }: { store: Store; update: 
       link.remove()
     }
   }
-  return <section className="page-content"><div className="eyebrow">YOUR SPACE, YOUR CHOICES</div><h1 className="page-title">Privacy & settings</h1><p className="page-intro">A local-only prototype using this browser’s IndexedDB. This is not an account or a secure vault.</p><div className="privacy-card"><div className="privacy-icon"><Shield size={20}/></div><div><h2>Local Demo (Browser)</h2><p>Data is stored in this browser with no backend, email delivery, health sync, telemetry, encryption claim, or account protection. Anyone using this browser profile may be able to see its saved notes.</p><p>The old localStorage copy is left unchanged during migration. “Delete local prototype data” clears the IndexedDB data and removes that legacy copy when browser permissions allow.</p></div></div>
-    <label className="toggle-row"><span><strong>Dyslexic reading</strong><small>Wider letter spacing, generous line height, quieter rules</small></span><input type="checkbox" checked={store.dyslexia} onChange={(event) => update((current) => ({ ...current, dyslexia: event.target.checked }))} aria-label="Dyslexic reading"/></label>
+  return <section className="page-content"><div className="eyebrow">YOUR SPACE, YOUR CHOICES</div><h1 className="page-title">Privacy & settings</h1><p className="page-intro">A local-only browser prototype, not an account or secure vault.</p><div className="privacy-card"><div className="privacy-icon"><Shield size={20}/></div><div><h2>Local Demo (Browser)</h2><p>Your notes stay in this browser. There is no account, sync, encryption, or backend. Anyone using this profile may see them.</p><details className="settings-info-details"><summary>About migration and deletion</summary><p>The previous localStorage copy is left unchanged during migration. “Delete local prototype data” clears IndexedDB and removes that copy when browser permissions allow.</p></details></div></div>
+    <label className="toggle-row"><span><strong>Reading comfort</strong><small>More letter spacing and line height</small></span><input type="checkbox" checked={store.dyslexia} onChange={(event) => update((current) => ({ ...current, dyslexia: !current.dyslexia }))} aria-label="Reading comfort"/></label>
     <label className="toggle-row"><span><strong>Dark theme</strong><small>Lower brightness for night-time or flare-state logging</small></span><input type="checkbox" checked={store.theme === 'dark'} onChange={(event) => update((current) => ({ ...current, theme: event.target.checked ? 'dark' : 'light' }))} aria-label="Dark theme"/></label>
     <CycleTrackingSwitch enabled={store.cycleTrackingEnabled} onChange={(enabled) => update((current) => ({ ...current, cycleTrackingEnabled: enabled }))}/>
     <section className="settings-section emergency-settings"><h2>Emergency number <span className="field-optional">Optional</span></h2><label className="emergency-number-field" htmlFor="settings-emergency-phone">Saved only in this browser<input id="settings-emergency-phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={32} value={store.emergencyPhone} onChange={(event) => update((current) => ({ ...current, emergencyPhone: event.target.value.slice(0, 32) }))} placeholder="Phone number (optional)"/></label><p className="local-disclosure"><Shield size={14}/> Local Demo (Browser) · the SOS button opens your device dialer; no call is placed automatically.</p></section>

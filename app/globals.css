@@ -2756,3 +2756,189 @@ textarea,
     max-width: calc(100vw - 24px);
   }
 }
+
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.reading-mode .paper-shell::before,
+.reading-mode .tabs,
+.reading-mode .topbar,
+.reading-mode .care-boundary,
+.reading-mode .stage-switcher,
+.reading-mode .curation-row {
+  opacity: 1;
+}
+
+.reading-mode .paper-shell {
+  font-size: 17px;
+}
+
+.paper-shell small {
+  color: #5f665e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.paper-shell :is(.eyebrow, .stage-kicker, .field-optional, .block-log, .entry-kind, .timeline-date span, .footer, .block-visibility, .boundary-text strong, .boundary-text small, .boundary-state, .reading-toggle-label, .local-stamp, .snapshot-count span, .adjust-hint, .quiet-boundary, .remedy-history time, .suggestion-action, .included-mark, .export-review-confirm, .export-review-list article p, .debrief-prompt small, .safe-exit p, .prototype-warning, .empty-copy, .stage-switcher-label, .stage-actions > span, .visibility-options strong, .inline-notice, .feedback-state, .care-ack span, .offline-touches > span, .sos-alert p, .report-download-note, .queue-stamp, .collapsed-note, .input-hint, .compact-chip, .cycle-count > span, .cycle-field legend, .remedy-stepper, .space-card-details-inner > p) {
+  color: #5f665e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.paper-shell input::placeholder,
+.paper-shell textarea::placeholder {
+  color: #686d65;
+  opacity: 1;
+}
+
+.cycle-static-group {
+  border: 1px solid #d9ddd3;
+  border-radius: 4px;
+  padding: 0 11px 11px;
+}
+
+.cycle-static-group + .cycle-static-group {
+  margin-top: 10px;
+  padding-top: 0;
+}
+
+.cycle-static-group > summary {
+  min-height: 48px;
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.cycle-static-group > summary h3 {
+  display: inline;
+  margin: 0;
+  color: #46564a;
+  font-size: 14px;
+  line-height: 48px;
+}
+
+.cycle-static-group > summary::marker {
+  color: #42665b;
+}
+
+.settings-info-details {
+  margin-top: 8px;
+}
+
+.settings-info-details > summary {
+  min-height: 44px;
+  color: #42665b;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 44px;
+}
+
+.settings-info-details > p {
+  margin: 0;
+}
+
+.dark .paper-shell {
+  color: #e8e8df;
+}
+
+.dark .paper-shell :is(.topbar, .stage-switcher, .stage-switcher-items, .access-card, .prototype-warning, .add-block, .block-editor, .custom-block-form, .queue-submit, .sharing-control, .settings-section, .curation-collapse-summary, .curation-collapse-content, .visibility-options label, .counter-control .quiet-icon, .notice, .cycle-static-group, .settings-info-details) {
+  background-color: #303831;
+  border-color: #4a554f;
+}
+
+.dark .paper-shell :is(.desk, .tabs, .curation-row) {
+  border-color: #414d46;
+}
+
+.dark .paper-shell :is(.care-block, .snapshot, .questions-box, .privacy-card, .export-preview, .empty-state, .tone-1, .tone-2, .tone-3, .safe-exit, .storage-warning, .urgent-care-note, .visibility-options label.selected) {
+  background-color: #303831;
+  border-color: #59665d;
+  color: #e1e8e1;
+}
+
+.dark .paper-shell :is(.topbar, .stage-switcher, .stage-switcher-items, .tabs, .cycle-static-group, .toggle-row, .checkin-field, .timeline, .timeline-entry, .settings-section, .curation-row, .form-stack, .section-heading) {
+  border-color: #414d46;
+}
+
+.dark .paper-shell :is(.brand, .welcome h1, .page-title, .snapshot h2, .section-heading h2, .care-block h3, .timeline-heading, .questions-box > button, .settings-disclosure, .cycle-static-group > summary h3, .cycle-field legend, .form-stack label, .block-editor > label, .custom-block-form > label, .editor-title strong, .boundary-text strong, .access-card-head strong) {
+  color: #e1e8e1;
+}
+
+.dark .paper-shell :is(p, small, .eyebrow, .stage-kicker, .field-optional, .tab, .stage-switcher-items button, .adjust-hint, .boundary-text small, .boundary-state, .entry-kind, .timeline-date span, .block-log, .empty-copy, .prototype-warning, .local-disclosure, .quiet-boundary, .settings-info-details > summary, .safe-exit p) {
+  color: #c0c9c1;
+}
+
+.dark .paper-shell :is(input, textarea, select, .choice, .selection-chip, .button-outline, .cycle-count button, .cycle-static-group > summary, .settings-info-details) {
+  background-color: #202720;
+  color: #e8e8df;
+  border-color: #56635b;
+}
+
+.dark .paper-shell :is(input, textarea)::placeholder {
+  color: #b7c0b8;
+}
+
+.dark .paper-shell :is(.text-button, .snapshot-link, .back-link, .care-boundary > button, .settings-info-details > summary, .reading-toggle) {
+  color: #bad1c1;
+}
+
+.dark .paper-shell :is(.button-primary, .button-small) {
+  background-color: #789887;
+  border-color: #789887;
+  color: #151b17;
+}
+
+.dark .paper-shell :is(label, .quiet-icon, .icon-button, .remove-block, .remove-entry, .lock-control, .stage-switcher-label, .queue-stamp, .feedback-state) {
+  color: #c0c9c1;
+}
+
+.dark .paper-shell :is(.choice.selected, .selection-chip.selected) {
+  background-color: #3a493f;
+  border-color: #8fa99a;
+  color: #f0f3ed;
+}
+
+.dark .paper-shell :is(.tabs, .stage-switcher) {
+  background-color: #252d28;
+}
+
+.dark .paper-shell :is(.topbar, .space-topbar) {
+  background-color: #252d28;
+}
+
+.dark .paper-shell :is(.urgent-care-note, .safe-exit, .storage-warning) {
+  background-color: #3a3029;
+  border-color: #a98a77;
+  color: #eedfd5;
+}
+
+.dark .paper-shell .notice {
+  background-color: #303831;
+  border-color: #59665d;
+  color: #e8e8df;
+}
+
+.dark .paper-shell .reading-toggle-track,
+.dark .paper-shell .toggle-row input,
+.dark .paper-shell .pause-switch {
+  background-color: #414d46;
+  border-color: #718177;
+}
+
+.dark .paper-shell :focus-visible {
+  outline-color: #a8c6b3;
+}
+
+.dark .cycle-static-group > summary h3,
+.dark .settings-info-details > summary {
+  color: #c7d9cc;
+}
+
+@media (max-width: 600px) {
+  .paper-shell small,
+  .paper-shell :is(.eyebrow, .stage-kicker, .field-optional, .block-log, .entry-kind, .timeline-date span, .footer, .block-visibility, .boundary-text strong, .boundary-text small, .boundary-state, .reading-toggle-label, .local-stamp, .snapshot-count span, .adjust-hint, .quiet-boundary, .remedy-history time, .suggestion-action, .included-mark, .export-review-confirm, .export-review-list article p, .debrief-prompt small, .safe-exit p, .prototype-warning, .empty-copy, .stage-switcher-label, .stage-actions > span, .visibility-options strong, .inline-notice, .feedback-state, .care-ack span, .offline-touches > span, .sos-alert p, .report-download-note, .queue-stamp, .collapsed-note, .input-hint, .compact-chip, .cycle-count > span, .cycle-field legend, .remedy-stepper, .space-card-details-inner > p) {
+    font-size: 12px;
+  }
+}
